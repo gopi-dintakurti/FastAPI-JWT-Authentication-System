@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureAuth | Register</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0b1220;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            color: white;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 27px;
+            font-weight: 700;
+            color: #60a5fa;
+            margin-bottom: 25px;
+        }
+
+        .register-card {
+            background: #142238;
+            border: 1px solid #26364c;
+            padding: 38px;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .icon {
+            width: 55px;
+            height: 55px;
+            background: #1e3a5f;
+            color: #60a5fa;
+            border-radius: 13px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 27px;
+            margin: 0 auto 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 27px;
+            margin-bottom: 9px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            color: #cbd5e1;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            background: #0b1220;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            outline: none;
+            color: white;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+        }
+
+        input::placeholder {
+            color: #64748b;
+        }
+
+        .error {
+            background: #451d2a;
+            color: #fca5a5;
+            border: 1px solid #7f1d32;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 5px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 24px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .back-home:hover {
+            color: #60a5fa;
+        }
+
+        @media(max-width: 480px) {
+            .register-card {
+                padding: 27px 22px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <div class="logo">SecureAuth</div>
+
+        <div class="register-card">
+
+            <div class="icon">🔐</div>
+
+            <h1>Create Your Account</h1>
+
+            <p class="subtitle">
+                Join SecureAuth and get started today.
+            </p>
+
+            <form action="/register" method="post">
+
+                <div class="form-group">
+                    <label for="uname">User Name</label>
+                    <input
+                        type="text"
+                        name="uname"
+                        id="uname"
+                        placeholder="Enter your username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        name="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="pwd">Password</label>
+                    <input
+                        type="password"
+                        name="pwd"
+                        id="pwd"
+                        placeholder="Create a password"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="cpwd">Confirm Password</label>
+                    <input
+                        type="password"
+                        name="cpwd"
+                        id="cpwd"
+                        placeholder="Confirm your password"
+                        required
+                    >
+                </div>
+
+                {% if msg %}
+                <div class="error">
+                    {{ msg }}
+                </div>
+                {% endif %}
+
+                <button type="submit">Create Account</button>
+
+            </form>
+
+            <div class="login-link">
+                Already have an account?
+                <a href="/login">Login</a>
+            </div>
+
+        </div>
+
+        <a href="/" class="back-home">← Back to Home</a>
+
+    </div>
+
+</body>
+</html>

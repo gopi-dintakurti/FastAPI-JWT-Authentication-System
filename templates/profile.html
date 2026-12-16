@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | SecureAuth</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0b1220;
+            color: #f8fafc;
+            padding: 20px;
+        }
+
+        .navbar {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px 25px;
+            background: #142238;
+            border: 1px solid #263750;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: bold;
+            color: #60a5fa;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #60a5fa;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 750px;
+            margin: 65px auto;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+        .profile-card {
+            background: #142238;
+            border: 1px solid #263750;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .profile-icon {
+            width: 90px;
+            height: 90px;
+            background: #1e3a5f;
+            border: 3px solid #2563eb;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 42px;
+            margin: 0 auto 20px;
+        }
+
+        .profile-card h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-card .email {
+            color: #94a3b8;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .divider {
+            height: 1px;
+            background: #334155;
+            margin: 30px 0;
+        }
+
+        .details {
+            text-align: left;
+        }
+
+        .details h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .info-box {
+            background: #0f1b2d;
+            border: 1px solid #263750;
+            border-radius: 9px;
+            padding: 18px;
+            margin-bottom: 15px;
+        }
+
+        .info-box label {
+            display: block;
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .info-box p {
+            color: #f8fafc;
+            font-size: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .actions a {
+            padding: 12px 22px;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .actions a:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .actions .secondary {
+            background: #334155;
+        }
+
+        .actions .secondary:hover {
+            background: #475569;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+
+            .container {
+                margin-top: 40px;
+            }
+
+            .heading h1 {
+                font-size: 26px;
+            }
+
+            .profile-card {
+                padding: 28px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="brand">SecureAuth</div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <div class="heading">
+            <h1>My Profile</h1>
+            <p>View your personal account information.</p>
+        </div>
+
+        <div class="profile-card">
+
+            <div class="profile-icon">👤</div>
+
+            <h2>{{ user.user_name }}</h2>
+            <p class="email">{{ user.email }}</p>
+
+            <div class="divider"></div>
+
+            <div class="details">
+
+                <h3>Personal Information</h3>
+
+                <div class="info-box">
+                    <label>User Name</label>
+                    <p>{{ user.user_name }}</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Email Address</label>
+                    <p>{{ user.email }}</p>
+                </div>
+
+            </div>
+
+            <div class="actions">
+                <a href="/dashboard">Go to Dashboard</a>
+                <a href="/" class="secondary">Back to Home</a>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        © 2026 SecureAuth. All rights reserved.
+    </footer>
+
+</body>
+</html>

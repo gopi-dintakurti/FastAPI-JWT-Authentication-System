@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+jinja2
+python-multipart
+sqlalchemy
+pwdlib[argon2]
+pymysql
+PyJwt
+python-dotenv
