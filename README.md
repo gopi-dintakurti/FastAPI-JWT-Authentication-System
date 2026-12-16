@@ -2,9 +2,9 @@
 
 ## Project Overview
 
-The **User Authentication System** is a web-based application developed using Python and FastAPI. It allows users to register, log in, and securely access protected pages using JSON Web Tokens (JWT).
+The **User Authentication System** is a web application developed using Python and FastAPI. It allows users to register, log in, and securely access protected pages using JSON Web Tokens (JWT).
 
-This project was developed as a practical learning project to understand authentication, password hashing, JWT token generation, token validation, and protected routes in FastAPI.
+This project was developed to gain practical experience with authentication, password hashing, JWT generation, token validation, and protected routes.
 
 ## Technologies Used
 
@@ -13,40 +13,39 @@ This project was developed as a practical learning project to understand authent
 - MySQL
 - SQLAlchemy ORM
 - Jinja2 Templates
-- HTML
-- CSS
+- HTML & CSS
 - JWT (JSON Web Token)
-- Password Hashing (`pwdlib`)
+- pwdlib (Password Hashing)
 
 ## Features
 
 - User Registration
 - User Login
-- Password Hashing
+- Password Hashing and Verification
 - Duplicate Username and Email Validation
 - JWT Token Generation
 - JWT Token Validation
 - HTTP-only Cookie-based Token Storage
-- Protected Dashboard Page
-- Protected User Profile Page
+- Protected Dashboard
+- Protected User Profile
 - User Logout
 - Token Expiration Handling
 
 ## Authentication Workflow
 
-1. A new user registers with a username, email, and password.
-2. The password is hashed before storing it in the database.
-3. The registered user logs in using their credentials.
-4. The application verifies the password.
-5. A JWT token is generated after successful login.
+1. Users register with their username, email, and password.
+2. Passwords are hashed before being stored in the database.
+3. Users log in using their registered credentials.
+4. The application verifies the submitted password.
+5. A JWT token is generated after successful authentication.
 6. The token is stored in an HTTP-only cookie.
-7. Protected routes validate the JWT before allowing access.
+7. Protected routes validate the JWT before granting access.
 8. Users can log out by deleting the authentication cookie.
 
 ## Project Structure
 
 ```text
-User_Authentication_System/
+FastAPI-JWT-Authentication-System/
 │
 ├── main.py
 ├── auth.py
@@ -61,8 +60,8 @@ User_Authentication_System/
 │   ├── dashboard.html
 │   └── profile.html
 │
-├── .env
 ├── .gitignore
+├── .env
 └── requirements.txt
 ```
 
@@ -71,13 +70,13 @@ User_Authentication_System/
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/gopi-dintakurti/FastAPI-JWT-Authentication-System.git
 ```
 
 ### 2. Navigate to the Project Folder
 
 ```bash
-cd User_Authentication_System
+cd FastAPI-JWT-Authentication-System
 ```
 
 ### 3. Create a Virtual Environment
@@ -87,8 +86,6 @@ python -m venv venv
 ```
 
 ### 4. Activate the Virtual Environment
-
-Windows:
 
 ```bash
 venv\Scripts\activate
@@ -102,14 +99,14 @@ pip install -r requirements.txt
 
 ### 6. Configure Environment Variables
 
-Create a `.env` file in the project directory:
+Create a `.env` file:
 
 ```env
 SECREAT_KEY=your_secret_key
 ALGORITHM=HS256
 ```
 
-Configure your MySQL database connection in `database.py` according to your local database settings.
+Configure your MySQL database connection in `database.py`.
 
 **Important:** Never upload your actual `.env` file or database credentials to GitHub.
 
@@ -119,18 +116,15 @@ Configure your MySQL database connection in `database.py` according to your loca
 uvicorn main:app --reload
 ```
 
-Open your browser:
+Open the application in your browser:
 
-```text
 http://127.0.0.1:8000
-```
 
 ## Learning Outcomes
 
 Through this project, I gained practical experience in:
 
-- Implementing user r
-- egistration and login functionality.
+- Implementing user registration and login.
 - Understanding password hashing and verification.
 - Working with JWT authentication.
 - Generating and validating JWT tokens.
@@ -143,17 +137,15 @@ Through this project, I gained practical experience in:
 - Refresh Token Implementation
 - Role-Based Authentication
 - Password Reset Functionality
-- User Account Management
 - Improved Security and Validation
 
 ## Author
 
 **Gopi Dintakurti**
 
-GitHub: [gopi-dintakurti]([https://github.com/gopi-dintakurt](https://github.com/gopi-dintakurti/FastAPI-JWT-Authentication-System/tree/main)i)
-
-LinkedIn: [Gopi Dintakurti](https://www.linkedin.com/in/gopi-dintakurti-51a67433a/)
+- GitHub: [FastAPI JWT Authentication System](https://github.com/gopi-dintakurti/FastAPI-JWT-Authentication-System)
+- LinkedIn: [Gopi Dintakurti](https://www.linkedin.com/in/gopi-dintakurti-51a67433a/)
 
 ---
 
-*This project was developed for learning and practicing authentication concepts using FastAPI and JWT.*
+*Developed as a practical project to learn and implement JWT-based authentication using FastAPI.*
